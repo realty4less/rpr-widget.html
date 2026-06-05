@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Value Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 10px; background: transparent; }
+    .search-box { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 6px; font-weight: bold; color: #333; }
+    input[type="text"] { width: 280px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+    input[type="submit"] { padding: 8px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px; }
+    input[type="submit"]:hover { background-color: #0056b3; }
+    #rprAvmWidgetContainer { width: 100%; min-height: 450px; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+  <form method="GET" action="">
+    <label for="address">Check Your Home Value:</label>
+    <input type="text" id="address" name="address" placeholder="Enter address, city, state, zip" required>
+    <input type="submit" value="Search">
+  </form>
+
+  <div id="rprAvmWidgetContainer"></div>
+
+  <script>
+    function getUrlParam(name) {
+      var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+      return results ? decodeURIComponent(results[1].replace(/\+/g, '%20')) : null;
+    }
+
+    var searchAddress = getUrlParam('address') || "";
+
+    if (searchAddress !== "") {
+      document.getElementById('address').value = searchAddress;
+
+      window.rprAvmWidgetOptions = {
+        Token: "35616E5E-5AF0-4104-9FC9-119C952FCEAD",
+        Query: searchAddress,
+        CoBrandCode: "btsrealty4less",
+        ShowRprLinks: false,
+        Target: "#rprAvmWidgetContainer"
+      };
+
+      var rprScript = document.createElement('script');
+      rprScript.src = "https://www.narrpr.com/widgets/avm-widget/widget.ashx/script";
+      document.body.appendChild(rprScript);
+    }
+  </script>
+
+</body>
+</html>
